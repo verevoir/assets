@@ -101,16 +101,17 @@ await manager.delete(asset.id);
 - **Null dimensions for video and SVG** — video would need ffprobe; SVG has no inherent pixel size.
 - **`Uint8Array` not `Buffer`** — more portable across environments.
 
-## Documentation
+## Where it sits
 
-- [Media](https://verevoir.io/docs/media) — assets, imgproxy URLs, and image display
-- [Integration Guide](https://verevoir.io/docs/integration) — connecting content models, storage, editor, and more
+- **[@verevoir/storage](https://www.npmjs.com/package/@verevoir/storage)** — asset metadata persistence. Pass any `StorageAdapter` into `AssetManager`.
+- **[@verevoir/media](https://www.npmjs.com/package/@verevoir/media)** — display side. `createAssetSource({ manager, blobUrl })` bridges the `AssetManager` from this package into the display URL builder.
+- **BlobStores ship as subpath exports**: `@verevoir/assets/s3` for AWS S3 / R2 / MinIO / Spaces, `@verevoir/assets/gcs` for Google Cloud Storage, `MemoryBlobStore` for tests.
 
-## Development
+## Docs
 
-```bash
-npm install    # Install dependencies
-make build     # Compile TypeScript
-make test      # Run test suite
-make lint      # Check formatting
-```
+- [Media](https://verevoir.io/docs/media)
+- [Integration guide](https://verevoir.io/docs/integration)
+
+## License
+
+MIT
