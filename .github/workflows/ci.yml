@@ -7,7 +7,7 @@ on:
     branches: [main]
   # Manual trigger, so a failed publish can be retried without inventing a
   # commit. The version check still guards it: an existing tag means the
-  # version is already released and the publish steps are skipped.
+  # version is already released and the publish steps skip.
   workflow_dispatch:
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
       - run: npm test
 
       - name: Check if version changed
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         id: version
         run: |
           CURRENT=$(node -p "require('./package.json').version")
