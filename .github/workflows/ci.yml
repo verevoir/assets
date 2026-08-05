@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # Manual trigger, so a failed publish can be retried without inventing a
+  # commit. The version check still guards it: an existing tag means the
+  # version is already released and the publish steps are skipped.
+  workflow_dispatch:
 
 permissions:
   contents: write # create the release tag
