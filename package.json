@@ -1,6 +1,6 @@
 {
   "name": "@verevoir/assets",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "license": "MIT",
   "description": "Asset management — BlobStore interface and metadata persistence for Verevoir",
   "homepage": "https://verevoir.io",
